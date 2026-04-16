@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Community</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <div class="header">
+        <h4>Green Community</h4>
+        <search class="search-bar"></search>
+        <h4>Filter</h4>
+    </div>
+
+    <div id="category-menu">
+        <div class="category-button" onclick="filterPlants('Herbs')">
+            <span>HERBS</span>
+        </div>
+        <div class="category-button" onclick="filterPlants('Fruits')">
+            <span>FRUITS</span>
+        </div>
+        <div class="category-button" onclick="filterPlants('Vegetables')">
+            <span>VEGETABLES</span>
+        </div>
+    </div>
+
+    <div id="plant-grid" style="display:none;">
+        <button onclick="showMenu()">← Back</button>
+        <div id="grid-container"></div>
+    </div>
+
+    <div id="plant-detail" style="display:none;">
+        <button onclick="showGrid()">← Back</button>
+        <div id="detail-content"></div>
+    </div>
+
+    <script type="module" src="plants.js"></script>
+</body>
+</html>
