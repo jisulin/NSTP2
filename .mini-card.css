@@ -1,3 +1,11 @@
+/*COLOR PALETTES*/
+:root{
+    --color1: #546b41;
+    --color2: #99ad74;
+    --color3: #dcccac;
+    --color4: #fff8ec;
+}
+
 .mini-card {
     width: 160px;
     height: 95px;
