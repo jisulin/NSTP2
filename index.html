@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Community</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="header">
+        <!-- Logo Circle -->
+        <div class="logo-circle">
+            <span>🌱</span>
+        </div>
+
+        <h4>Green Community</h4>
+    </div>
+
+    <div id="category-menu">
+        <div class="category-button" onclick="filterPlants('Herbs')"><span>HERBS</span></div>
+        <div class="category-button" onclick="filterPlants('Fruits')"><span>FRUITS</span></div>
+        <div class="category-button" onclick="filterPlants('Vegetables')"><span>VEGETABLES</span></div>
+    </div>
+
+    <div id="plant-grid" style="display:none;">
+        <button onclick="showMenu()">← Back to Categories</button>
+
+        <!-- Search + Filter Button -->
+        <div class="controls">
+            <div class="search-wrapper">
+                <input type="text" id="live-search" placeholder="Live search by name or scientific name...">
+                <div id="suggestions-dropdown" class="suggestions-dropdown"></div>
+            </div>
+
+            <button id="filter-btn" class="filter-btn">Filter ▼</button>
+        </div>
+
+        <div id="grid-container"></div>
+    </div>
+
+    <div id="plant-detail" style="display:none;">
+        <button onclick="showGrid()">← Back to Grid</button>
+        <div id="detail-content"></div>
+    </div>
+
+    <!-- Filter Popup -->
+    <div id="filter-popup" class="filter-popup">
+        <div class="popup-content">
+            <h3>Filter & Sort</h3>
+
+            <div class="filter-section">
+                <label>Lifespan:</label>
+                <select id="popup-lifespan">
+                    <option value="All">All Lifespans</option>
+                </select>
+            </div>
+
+            <div class="filter-section">
+                <label>Sort by:</label>
+                <select id="popup-sort">
+                    <option value="name-asc">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                </select>
+            </div>
+
+            <div class="popup-buttons">
+                <button onclick="applyFilters()" class="apply-btn">Apply</button>
+                <button onclick="closePopup()" class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="plants.js"></script>
+</body>
+
+</html>
