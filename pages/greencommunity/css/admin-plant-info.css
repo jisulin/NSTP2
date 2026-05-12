@@ -1,0 +1,90 @@
+.content {
+    position: fixed;
+    top: 110px;
+    left: 30px;
+    right: 30px;
+    bottom: 20px;
+    max-width: calc(100% - 60px);
+    margin: 0 auto;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.info-card {
+    background: var(--color-05);
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--color-01);
+    border-radius: 20px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    gap: 45px;
+    padding: 40px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.text-section {
+    flex: 2;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 25px;
+    margin-top: 0;
+    max-height: calc(100% - 80px);
+}
+
+.text-section::-webkit-scrollbar {
+    width: 8px;
+}
+
+.text-section::-webkit-scrollbar-track {
+    background: rgb(186, 186, 186);
+    border-radius: 10px;
+}
+
+.text-section::-webkit-scrollbar-thumb {
+    background: var(--color-01);
+    border-radius: 10px;
+}
+
+.text-section::-webkit-scrollbar-thumb:hover {
+    background: var(--color);
+}
+
+.text-section h2 {
+    color: var(--color);
+    margin-bottom: 12px;
+    margin-top: 40px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+.text-section p {
+    margin-bottom: 20px;
+    line-height: 1.7;
+    color: var(--color);
+    font-size: 15.5px;
+}
+
+.guide p,
+.guide div {
+    margin-bottom: 18px;
+    line-height: 1.8;
+}
+
+.text-section hr {
+    border: none;
+    border-top: 2px solid rgb(186, 186, 186);
+    margin: 20px 0;
+}
+
+.video-section {
+    flex: 1.15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding-top: 50px;
+}
