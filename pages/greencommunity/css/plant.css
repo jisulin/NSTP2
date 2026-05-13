@@ -3,7 +3,11 @@
     grid-template-columns: auto minmax(min(420px, 100%), 1fr) auto;
     align-items: center;
     gap: 12px;
-    margin: 25px 0 30px 0;
+    margin: 30px 0 30px 0;
+}
+
+#plant-grid {
+    padding-top: 60px;
 }
 
 #plant-grid .grid-header button {

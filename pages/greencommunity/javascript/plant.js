@@ -400,9 +400,12 @@ window.filterPlants = async function (category) {
 
     document.querySelector(".welcome-section").style.display = "none";
     document.querySelector(".text").style.display = "none";
+    document.querySelector(".gif").style.display = "none";
     document.getElementById("category-menu").style.display = "none";
     document.getElementById("plant-grid").style.display = "block";
     document.getElementById("plant-detail").style.display = "none";
+
+    window.scrollTo(0, 0);
 
     await loadAllPlants();
     populatePopupOptions();
@@ -486,6 +489,7 @@ window.showMenu = function () {
     closeSeasonPopup();
     document.querySelector(".welcome-section").style.display = "flex";
     document.querySelector(".text").style.display = "block";
+    document.querySelector(".gif").style.display = "block";
     document.getElementById("category-menu").style.display = "flex";
     document.getElementById("plant-grid").style.display = "none";
     document.getElementById("plant-detail").style.display = "none";
