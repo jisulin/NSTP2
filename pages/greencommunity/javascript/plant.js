@@ -29,7 +29,9 @@ function createGreenCommunityHeader() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    createGreenCommunityHeader();
+    if (!document.querySelector(".landing-navbar")) {
+        createGreenCommunityHeader();
+    }
 });
 
 const firebaseConfig = {
@@ -87,16 +89,121 @@ function normalizeName(value) {
     return (value || "").toString().toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
 }
 
-const seasonMatchMap = {
-    Rainy: ['rainy', 'wet', 'rainy season'],
-    Summer: ['summer', 'sunny', 'dry', 'dry season']
-};
+const SEASON_YEAR_ROUND = [
+    "year round",
+    "year-round",
+    "all year",
+    "whole year",
+    "any time",
+    "anytime",
+    "any season",
+    "throughout the year",
+    "throughout the year.",
+    "kahit anong buwan",
+    "kahit anong panahon",
+    "continuous",
+    "perennial harvest",
+];
 
-function matchesSeason(plantWhen, filterSeason) {
-    if (filterSeason === 'All') return true;
-    const normalized = String(plantWhen || '').toLowerCase();
-    if (!normalized) return false;
-    return seasonMatchMap[filterSeason].some(term => normalized.includes(term));
+const SEASON_WET = [
+    "rainy season",
+    "wet season",
+    "tag-ulan",
+    "monsoon",
+    "rainy months",
+    "wet months",
+    "during the rainy",
+    "during rainy",
+    "start of the rainy",
+    "start of rainy",
+    "beginning of the rainy",
+    "early rainy",
+    "pag-ulan",
+    "tag ulan",
+    "onset of rain",
+    "beginning of rains",
+];
+
+const SEASON_DRY = [
+    "dry season",
+    "tag-init",
+    "tag init",
+    "dry months",
+    "summer season",
+    "during dry",
+    "during the dry",
+    "hot season",
+    "peak dry",
+];
+
+function plantingSeasonBlob(plant) {
+    const parts = [
+        plant.when,
+        plant["when-to-plant"],
+        plant.when_to_plant,
+        plant.needs,
+        plant.notes,
+        plant.preparation,
+    ];
+    return parts
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function hasYearRoundTiming(plant) {
+    const wtp = String(plant["when-to-plant"] || plant.when_to_plant || "").toLowerCase();
+    return (
+        wtp.includes("any time") ||
+        wtp.includes("anytime") ||
+        wtp.includes("kahit anong buwan") ||
+        wtp.includes("year round") ||
+        wtp.includes("year-round")
+    );
+}
+
+function matchesWetSeason(t) {
+    if (!t) return false;
+    if (SEASON_WET.some((phrase) => t.includes(phrase))) return true;
+    if (/\brainy\b/.test(t) && /\bseason\b/.test(t)) return true;
+    if (/\bwet\b/.test(t) && /\bseason\b/.test(t)) return true;
+    return false;
+}
+
+function matchesDrySeason(t) {
+    if (!t) return false;
+    if (SEASON_DRY.some((phrase) => t.includes(phrase))) return true;
+    if (/\bdry\b/.test(t) && /\bseason\b/.test(t)) return true;
+    if (/\bsummer\b/.test(t) && (t.includes("plant") || t.includes("sow") || t.includes("transplant") || t.includes("season"))) {
+        return true;
+    }
+    return false;
+}
+
+function matchesPlantingSeason(plant, filterSeason) {
+    if (filterSeason === "All") return true;
+    const t = plantingSeasonBlob(plant);
+    if (!t && !hasYearRoundTiming(plant)) return false;
+
+    if (filterSeason === "YearRound") {
+        if (hasYearRoundTiming(plant)) return true;
+        if (!t) return false;
+        return SEASON_YEAR_ROUND.some((phrase) => t.includes(phrase));
+    }
+
+    if (filterSeason === "Wet") {
+        if (!t) return false;
+        return matchesWetSeason(t);
+    }
+
+    if (filterSeason === "Dry") {
+        if (!t) return false;
+        return matchesDrySeason(t);
+    }
+
+    return true;
 }
 
 function matchesMonthFilter(plantValue, filterValue) {
@@ -177,7 +284,7 @@ function renderGrid() {
                 !(plant.scientific_name || "").toLowerCase().includes(term)) return false;
         }
         
-        if (!matchesSeason(plant.when, currentFilters.season)) return false;
+        if (!matchesPlantingSeason(plant, currentFilters.season)) return false;
         if (currentFilters.lifespan !== "All" && plant.lifespan !== currentFilters.lifespan) return false;
         
         const plantWhenToPlant = plant['when-to-plant'] || plant.when_to_plant || '';
@@ -228,6 +335,59 @@ function populatePopupOptions() {
         uniqueLifespan.map(l => `<option value="${l}">${l}</option>`).join('');
 }
 
+let seasonDropdownWired = false;
+
+function syncSeasonDropdownUI() {
+    const dropdown = document.getElementById("season-dropdown");
+    if (!dropdown) return;
+    const value = currentFilters.season || "All";
+    dropdown.querySelectorAll(".season-dropdown__item").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.season === value);
+    });
+}
+
+function closeSeasonDropdown() {
+    const dropdown = document.getElementById("season-dropdown");
+    const seasonToggle = document.getElementById("season-toggle");
+    if (dropdown) dropdown.classList.remove("is-open");
+    if (seasonToggle) seasonToggle.setAttribute("aria-expanded", "false");
+}
+
+function wireSeasonDropdownOnce() {
+    if (seasonDropdownWired) return;
+    const seasonToggle = document.getElementById("season-toggle");
+    const dropdown = document.getElementById("season-dropdown");
+    if (!seasonToggle || !dropdown) return;
+    seasonDropdownWired = true;
+
+    seasonToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = dropdown.classList.contains("is-open");
+        if (open) {
+            closeSeasonDropdown();
+            return;
+        }
+        if (typeof window.closePopup === "function") window.closePopup();
+        dropdown.classList.add("is-open");
+        seasonToggle.setAttribute("aria-expanded", "true");
+        syncSeasonDropdownUI();
+    });
+
+    dropdown.querySelectorAll(".season-dropdown__item").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            currentFilters.season = btn.dataset.season || "All";
+            closeSeasonDropdown();
+            syncSeasonDropdownUI();
+            renderGrid();
+        });
+    });
+
+    document.addEventListener("click", () => {
+        closeSeasonDropdown();
+    });
+}
+
 window.filterPlants = async function (category) {
     currentCategory = category;
     currentFilters = { search: "", lifespan: "All", season: "All", sort: "name-asc", whenToPlant: "All", whenToHarvest: "All" };
@@ -265,38 +425,21 @@ window.filterPlants = async function (category) {
         };
     }
 
-    const seasonToggle = document.getElementById("season-toggle");
-    const seasonPopup = document.getElementById("season-popup");
-
-    if (seasonToggle && seasonPopup) {
-        seasonToggle.onclick = () => {
-            const expanded = seasonToggle.getAttribute("aria-expanded") === "true";
-            closePopup();
-            seasonToggle.setAttribute("aria-expanded", String(!expanded));
-            seasonPopup.style.display = expanded ? "none" : "flex";
-            const seasonSelect = document.getElementById("popup-season");
-            if (seasonSelect) seasonSelect.value = currentFilters.season || "All";
-        };
-    }
-
-    if (seasonPopup) {
-        seasonPopup.addEventListener("click", (e) => {
-            if (e.target === seasonPopup) closeSeasonPopup();
-        });
-    }
+    syncSeasonDropdownUI();
 };
 
 window.clearFilters = function () {
     currentFilters = { search: "", lifespan: "All", season: "All", sort: "name-asc", whenToPlant: "All", whenToHarvest: "All" };
     document.getElementById("live-search").value = "";
     document.querySelectorAll(".season-btn").forEach(btn => btn.classList.remove("active"));
+    syncSeasonDropdownUI();
     renderGrid();
 };
 
 const popup = document.getElementById("filter-popup");
 
 document.getElementById("filter-btn").addEventListener("click", () => {
-    closeSeasonPopup();
+    closeSeasonDropdown();
     document.getElementById("popup-lifespan").value = currentFilters.lifespan;
     document.getElementById("popup-sort").value = currentFilters.sort;
     document.getElementById("popup-when-to-plant").value = currentFilters.whenToPlant;
@@ -306,23 +449,10 @@ document.getElementById("filter-btn").addEventListener("click", () => {
 
 window.closePopup = function () {
     popup.style.display = "none";
+    closeSeasonDropdown();
 };
 
-window.closeSeasonPopup = function () {
-    const seasonPopup = document.getElementById("season-popup");
-    const seasonToggle = document.getElementById("season-toggle");
-    if (seasonPopup) seasonPopup.style.display = "none";
-    if (seasonToggle) seasonToggle.setAttribute("aria-expanded", "false");
-};
-
-window.applySeasonFilter = function () {
-    const seasonSelect = document.getElementById("popup-season");
-    if (seasonSelect) {
-        currentFilters.season = seasonSelect.value;
-    }
-    closeSeasonPopup();
-    renderGrid();
-};
+window.closeSeasonPopup = closeSeasonDropdown;
 
 window.applyFilters = function () {
     currentFilters.lifespan = document.getElementById("popup-lifespan").value;
@@ -331,14 +461,16 @@ window.applyFilters = function () {
     currentFilters.whenToHarvest = document.getElementById("popup-when-to-harvest").value;
     
     popup.style.display = "none";
+    closeSeasonDropdown();
     renderGrid();
 };
 
 popup.addEventListener("click", (e) => {
-    if (e.target === popup) closePopup();
+    if (e.target === popup) window.closePopup();
 });
 
 window.showMenu = function () {
+    closeSeasonDropdown();
     document.querySelector(".welcome-section").style.display = "flex";
     document.querySelector(".text").style.display = "block";
     document.getElementById("category-menu").style.display = "flex";
@@ -352,6 +484,7 @@ window.showGrid = function () {
     document.getElementById("plant-grid").style.display = "block";
     document.getElementById("plant-detail").style.display = "none";
     renderGrid();
+    syncSeasonDropdownUI();
 };
 
 window.showFullDetail = function (plant) {
@@ -361,6 +494,7 @@ window.showFullDetail = function (plant) {
 
 document.addEventListener("DOMContentLoaded", async () => {
     await loadAllPlants();
+    wireSeasonDropdownOnce();
     const params = new URLSearchParams(window.location.search);
     const category = params.get("category");
     if (category) {

@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -83,10 +83,16 @@
         </div>
 
         <div class="filter-controls">
-          <div class="season-filter">
-            <button type="button" id="season-toggle" class="filter-btn season-label" aria-expanded="false">Season </button>
+          <div class="season-filter season-dropdown-root">
+            <button type="button" id="season-toggle" class="filter-btn season-label" aria-expanded="false" aria-haspopup="menu">Season</button>
+            <div id="season-dropdown" class="season-dropdown" role="menu">
+              <button type="button" class="season-dropdown__item" role="menuitem" data-season="All">All Season</button>
+              <button type="button" class="season-dropdown__item" role="menuitem" data-season="YearRound">Year Round</button>
+              <button type="button" class="season-dropdown__item" role="menuitem" data-season="Dry">Dry</button>
+              <button type="button" class="season-dropdown__item" role="menuitem" data-season="Wet">Wet</button>
+            </div>
           </div>
-          <button id="filter-btn" class="filter-btn">Filter ▼</button>
+          <button type="button" id="filter-btn" class="filter-btn filter-label">Filter</button>
         </div>
       </div>
       <div id="grid-container"></div>
@@ -159,24 +165,6 @@
         <div class="popup-buttons">
           <button onclick="applyFilters()" class="apply-btn">Apply</button>
           <button onclick="closePopup()" class="cancel-btn">Cancel</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="season-popup" class="filter-popup season-popup" style="display:none;">
-      <div class="popup-content">
-        <h3>Season</h3>
-        <div class="filter-section">
-          <label>Season:</label>
-          <select id="popup-season">
-            <option value="All">All Seasons</option>
-            <option value="Summer">Summer</option>
-            <option value="Rainy">Rainy</option>
-          </select>
-        </div>
-        <div class="popup-buttons">
-          <button onclick="applySeasonFilter()" class="apply-btn">Apply</button>
-          <button onclick="closeSeasonPopup()" class="cancel-btn">Cancel</button>
         </div>
       </div>
     </div>
