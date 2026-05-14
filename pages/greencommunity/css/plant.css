@@ -1,0 +1,741 @@
+.grid-header {
+    display: grid;
+    grid-template-columns: auto minmax(min(420px, 100%), 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 30px 0;
+}
+
+#plant-grid {
+    padding-top: 60px;
+}
+
+#plant-grid .grid-header button {
+    margin: 20px;
+}
+
+#plant-grid .grid-header .filter-controls .filter-btn {
+    margin: 0;
+}
+
+#plant-grid .grid-header .season-dropdown .season-dropdown__item {
+    margin: 0;
+}
+
+#plant-grid .grid-header .search-wrapper {
+    width: 100%;
+    max-width: 520px;
+}
+
+#plant-grid .grid-header .back-button,
+#plant-grid .grid-header #filter-btn {
+    justify-self: start;
+}
+
+#plant-grid .grid-header #filter-btn {
+    justify-self: end;
+}
+
+#plant-grid .grid-header .back-button,
+.filter-popup .popup-buttons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--color-05);
+  color: var(--color-01);
+  padding: 10px 14px;
+  margin: 0;
+  border: solid 2px var(--color-01);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#plant-grid .grid-header .back-button:hover,
+.filter-popup .popup-buttons button:hover {
+  color: var(--color-05);
+  background-color: var(--color-02);
+}
+
+/*MINI CARD*/
+#grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    column-gap: 0;
+}
+
+.mini-card {
+    position: relative;
+    color: var(--color-01);
+    background: var(--color-05);
+    border-radius: 20px;
+    border: 2px solid var(--color-02);
+    padding: 24px;
+    margin: 20px 10px;
+    box-shadow: 5px 5px 1px var(--color1);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    overflow: visible;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.mini-card:hover {
+    transform: translateX(-10px) scale(1.04);
+    z-index: 5;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.18);
+}
+
+.mini-card h3,
+.mini-card p {
+    margin: 10px 0 0;
+    line-height: 1.2;
+}
+    
+.mini-card h3 {
+    font-size: 22px;
+    color: var(--color);
+}
+
+.mini-card p {
+    font-size: 14px;
+    color: var(--color-01);
+}
+
+.mini-card-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.mini-card-icon img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.14);
+    padding: 6px;
+}
+
+.search-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    justify-self: center;
+}
+
+.controls {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .grid-header {
+        grid-template-columns: auto 1fr auto;
+        justify-items: start;
+        text-align: left;
+        gap: 5px;
+        margin: 10px 10px 25px 10px;
+        padding: 0 15px;
+    }
+
+    .back-button {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    #filter-btn {
+        width: auto;
+        min-width: 120px;
+    }
+
+    #plant-grid .grid-header .search-wrapper {
+        max-width: 200px;
+        width: 100%;
+    }
+
+    .filter-controls {
+        display: flex;
+        justify-content: flex-start;
+        gap: 4px;
+    }
+}
+
+#live-search {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 2px solid var(--color-01);
+    border-radius: 50px;
+    outline: none;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.filter-btn {
+    padding: 12px 14px;
+    background-color: var(--color-01);
+    color: var(--color-05);
+    border: 2px solid var(--color-01);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    background-color: var(--color-02);
+    color: var(--color-05);
+}
+
+.search-icon {
+    display: none;
+    border: none;
+    background: transparent;
+    color: var(--color-01);
+    cursor: pointer;
+    font-size: 18px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-wrapper.search-open input {
+    display: block;
+}
+
+.season-label::after,
+.filter-label::after {
+    content: "▼";
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 0.8em;
+}
+
+.season-filter {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    justify-self: end;
+}
+
+.season-dropdown-root {
+    position: relative;
+}
+
+.season-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 100%;
+    z-index: 2500;
+    display: none;
+    flex-direction: column;
+    padding: 6px 0;
+    background: var(--color-05);
+    border: 2px solid var(--color-01);
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(37, 53, 25, 0.18);
+}
+
+.season-dropdown.is-open {
+    display: flex;
+}
+
+.season-dropdown__item {
+    margin: 0;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-01);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.season-dropdown__item:hover,
+.season-dropdown__item:focus-visible {
+    background: rgba(152, 173, 122, 0.28);
+    outline: none;
+}
+
+.season-dropdown__item.is-active {
+    font-weight: 700;
+    background: rgba(84, 107, 65, 0.12);
+}
+
+.filter-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    justify-self: end;
+    margin-right: 10px;
+}
+
+.filter-controls .filter-btn {
+    margin: 0;
+}
+
+.grid-header {
+    padding: 0 16px;
+}
+
+#plant-grid .grid-header .filter-btn {
+    background-color: var(--color-01);
+    color: var(--color-05);
+    border: solid 2px var(--color-01);
+}
+
+#plant-grid .grid-header .filter-btn:hover {
+    background-color: var(--color-02);
+    color: var(--color-05);
+}
+
+.season-label {
+    margin: 0;
+}
+
+.season-btn {
+    padding: 12px 14px;
+    background-color: var(--color-01);
+    color: var(--color-05);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.season-btn:hover,
+.season-btn.active {
+    background-color: var(--color-02);
+    color: var(--color-01);
+}
+
+.season-popup .season-popup-section {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Filter Popup */
+.filter-popup {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-content {
+    background: var(--color-05);
+    padding: 25px 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.popup-content h3 {
+    margin-top: 0;
+    color: var(--color-01);
+    text-align: center;
+}
+
+.filter-section {
+    margin: 20px 0;
+}
+
+.filter-section label {
+    display: block;
+    font-weight: bold;
+    color: var(--color-01);
+    margin-bottom: 6px;
+}
+
+.filter-section select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--color-02);
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.popup-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+    margin-right: 30px;
+}
+
+.apply-btn,
+.cancel-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: transparent;
+    border: 2px solid var(--color-01);
+    color: var(--color-01);
+}
+
+.apply-btn:hover,
+.cancel-btn:hover { 
+  background-color: var(--color-02);
+}
+/* Suggestions */
+.suggestions-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    z-index: 1000;
+    display: none;
+    margin-top: 6px;
+}
+
+.suggestion-item {
+    padding: 12px 18px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--color-04);
+}
+
+.suggestion-item:hover {
+    background-color: var(--color-05);
+}
+
+/* Responsive - Tablet */
+@media (max-width: 768px) {
+    .grid-header {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 15px 10px 20px 10px;
+        padding: 0 10px;
+    }
+
+    div button {
+        margin: 0;
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    #live-search {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .filter-btn {
+        width: auto;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .search-icon {
+        display: inline-flex;
+    }
+
+    .search-wrapper {
+        width: 100%;
+        max-width: 100%;
+        position: relative;
+    }
+
+    .search-wrapper input {
+        display: none;
+        width: 100%;
+    }
+
+    .search-wrapper.search-open input {
+        display: block;
+        margin-top: 8px;
+    }
+
+    .grid-header {
+        justify-items: start;
+        align-items: start;
+    }
+
+    .filter-controls {
+        justify-self: start;
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .back-button {
+        width: auto;
+        min-width: 0;
+    }
+
+    .back-button .button-text {
+        display: none;
+    }
+
+    #grid-container {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+        gap: 10px;
+        padding: 0 10px;
+    }
+
+    .mini-card {
+        margin: 8px 0;
+        padding: 14px;
+    }
+
+    .mini-card h3 {
+        font-size: 16px;
+    }
+
+    .mini-card p {
+        font-size: 12px;
+    }
+
+    .mini-card img {
+        width: 100%;
+    }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 600px) {
+    .grid-header {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin: 10px 5px 15px 5px;
+        padding: 0 5px;
+        justify-items: start;
+        align-items: start;
+    }
+
+    div button {
+        margin: 0;
+        padding: 8px 10px;
+        font-size: 12px;
+        margin-left: 0;
+        margin-top: 0;
+    }
+
+    #plant-grid .grid-header button {
+        margin: 0;
+    }
+
+    .back-button {
+        width: auto;
+        min-width: 0;
+    }
+
+    #filter-btn {
+        width: auto;
+        justify-self: start;
+    }
+
+    #plant-grid .grid-header .search-wrapper {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #live-search {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .search-icon {
+        display: inline-flex;
+    }
+
+    .search-wrapper input {
+        display: none;
+    }
+
+    .search-wrapper.search-open input {
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .filter-btn {
+        width: auto;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .filter-controls {
+        justify-self: start;
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .back-button .button-text {
+        display: none;
+    }
+
+    #grid-container {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+        gap: 8px;
+        padding: 0 8px;
+    }
+
+    .mini-card {
+        margin: 6px 0;
+        padding: 12px;
+    }
+
+    .mini-card h3 {
+        font-size: 14px;
+    }
+
+    .mini-card p {
+        font-size: 11px;
+    }
+
+    .mini-card img {
+        width: 100%;
+    }
+
+    .popup-content {
+        width: 95%;
+        padding: 20px 20px;
+    }
+
+    .popup-buttons {
+        margin-right: 0;
+    }
+
+    .mini-card:hover {
+        transform: translateX(-5px) scale(1.02);
+    }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 480px) {
+    .grid-header {
+        gap: 8px;
+        margin: 8px 0 12px 0;
+        padding: 0;
+        justify-items: start;
+        align-items: start;
+    }
+
+    div button {
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+
+    #live-search {
+        padding: 8px 10px;
+        font-size: 13px;
+        border-radius: 25px;
+    }
+
+    .search-icon {
+        display: inline-flex;
+    }
+
+    .search-wrapper input {
+        display: none;
+    }
+
+    .search-wrapper.search-open input {
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .filter-btn {
+        padding: 7px 8px;
+        font-size: 11px;
+        width: auto;
+    }
+
+    .filter-controls {
+        justify-self: start;
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .back-button {
+        width: auto;
+        min-width: 0;
+    }
+
+    .back-button .button-text {
+        display: none;
+    }
+
+    .welcome-text h1 {
+        font-size: 36px;
+    }
+
+    .welcome-text p {
+        font-size: 14px;
+    }
+
+    .mini-card {
+        margin: 8px 2px;
+        padding: 10px;
+    }
+
+    .mini-card h3 {
+        font-size: 14px;
+    }
+
+    .mini-card p {
+        font-size: 11px;
+    }
+
+    .popup-content {
+        width: 98%;
+        padding: 18px 15px;
+        border-radius: 8px;
+    }
+
+    .filter-section select {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    #grid-container {
+        grid-template-columns: repeat(2, minmax(110px, 1fr));
+        gap: 6px;
+        padding: 0 5px;
+    }
+
+    .mini-card {
+        margin: 4px 0;
+        padding: 10px;
+    }
+
+    .mini-card h3 {
+        font-size: 13px;
+    }
+
+    .mini-card p {
+        font-size: 10px;
+    }
+
+    .mini-card:hover {
+        transform: translateX(-3px) scale(1.01);
+    }
+
+    .apply-btn,
+    .cancel-btn {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+
